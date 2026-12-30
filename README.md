@@ -78,8 +78,14 @@ flowchart TD
 
 See [data card](docs/data-card.md), [design](docs/architecture.md) and [limitations](docs/limitations.md). Text-only MedGemma-compatible Ollama tags may be attempted separately if installed and compatible; no MedGemma or image-model validation has been completed.
 
-## Author and disclosure
+## About the Developer
 
-Satya Lannistark · [Portfolio](https://www.satyalannistark.de) · [GitHub](https://github.com/satya-lannistark)
+**Satya Lannistark — Medical AI Engineer**
 
-This is a new, AI-assisted independent portfolio implementation. It does not represent employer-owned research or clinical results. [MIT license](LICENSE).
+Independent research and engineering project within the Healthcare Intelligence Lab, exploring medical AI reliability, model evaluation and resource-efficient local inference.
+
+Development incorporates AI-assisted engineering tools. Local benchmark experiments were executed by Satya Lannistark, with reproducible results, raw observations and documented evaluation methodology available in this repository.
+
+All experiments use synthetic data. No employer-owned research assets or confidential patient information are included.
+
+[Portfolio](https://www.satyalannistark.de) · [GitHub](https://github.com/satya-lannistark) · [MIT License](LICENSE)
