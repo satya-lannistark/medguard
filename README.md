@@ -1,70 +1,85 @@
 # MedGuard
 
-**Healthcare Intelligence Lab · v0.1.0 · Independent research prototype**
+**Healthcare Intelligence Lab · v0.3.0 · Independent research prototype**
 
-Reproducible medical-language model evaluation and safety harness.
+A reproducible, local medical-language-model engineering evaluation harness using synthetic administrative evidence.
 
-> Research and engineering demonstration only. Synthetic inputs only. Not clinically validated, not a medical device, and not a substitute for clinical judgment. No UKDD data, code, infrastructure or proprietary assets are used.
+> Research and engineering demonstration only. No patient data or clinical validation. No UKDD datasets, code, infrastructure or proprietary assets are used.
 
-## Implemented in this release
+## What is implemented
 
-Runs a fixed synthetic benchmark; validates response structure, source citations, abstention and unsupported claims. A deterministic retrieval baseline is always runnable; optional local OpenAI-compatible inference compares a configured model against the same cases. Measures observed elapsed time, not invented model throughput.
+- 140 deterministic synthetic cases across seven task categories and three difficulty tiers.
+- Native Ollama structured outputs, exact installed model tags, model digests, runtime version and decoding settings.
+- Sequential automated model comparison with configurable repeats and balanced per-category subsets.
+- Separate schema, exact answer, valid source ID, evidence policy, abstention, answer/abstention consistency, unsupported-answer and all-checks scores.
+- Categorized transport, truncation, invalid JSON and schema failures; raw final responses and case-level provenance.
+- Warm-up exclusion, optional verified model unloading, wall latency, p95, weighted generation throughput and optional resident VRAM snapshots.
+- Self-contained comparison HTML, machine-readable summary, fixture hash and incremental JSONL observations.
+- Original five-case API/dashboard retained as a compatibility smoke test; scores are **not** directly comparable with the new suite.
 
-**Model strategy:** MedGemma 2 E4B / Qwen 3.5 small models via user-configured local endpoint; baseline is deterministic.
+## Measured local benchmark — Lenovo (30 December 2026)
+
+**420 scored observations on 140 unique synthetic administrative fixtures**, with observed scores recomputed against the published raw results. [Full benchmark, failure analysis and reproducibility artifacts](benchmarks/lenovo-2026-12-30/README.md).
+
+| Configuration | All checks | Exact answers | Median latency | Generation tok/s |
+|---|---:|---:|---:|---:|
+| Deterministic fixture parser | 140/140 | 140/140 | 0.018 ms | — |
+| Qwen 3.5:0.8B (Q8_0) | 64/140 | 76/140 | 0.648 s | 110.61 |
+| Qwen 3.5:4B (Q4_K_M) | 131/140 | 131/140 | 3.806 s | 17.10 |
+
+Both Qwen models passed JSON schema checks on all 140 cases, yet they differed substantially in extraction, conflict resolution and abstention. Both passed all checks on 16/20 prompt-injection fixtures. The 4B configuration produced four unsupported answers according to fixture rules; it is not clinically validated. Results are one run of correlated synthetic templates, not medical performance estimates. Quantizations differ; this comparison does not isolate parameter count. No MedGemma validation is claimed.
+
+[Historical v0.2.0 five-case Qwen experiments](benchmarks/legacy-v0.2.0/) are retained separately with their original scoring.
 
 ## Run locally
 
-Requires Python 3.11+; Python 3.12 recommended.
+Python 3.11+ (3.12 recommended). Install dependencies in a virtual environment:
 
 ```bash
 python -m pip install -e ".[test]"
-python -m lab
+python -m unittest discover -s tests -v
 python -m lab --serve
 ```
 
-Open [the local research console](http://127.0.0.1:8000) or [OpenAPI documentation](http://127.0.0.1:8000/docs). The console loads a fictional fixture, accepts explicitly confirmed synthetic input, and displays actual calculated output. No external API or paid service is required for the default run.
+Local five-case console: [127.0.0.1:8000](http://127.0.0.1:8000).
+The automated benchmark uses a separate CLI and does not require the console server.
+
+### Automated comparison
+
+After installing local model tags with Ollama, confirm with `ollama list`. Use a small balanced preview first:
 
 ```bash
-python -m unittest discover -s tests -v
-python -m lab --input data/synthetic/example.json
+python -m lab.benchmark --models baseline qwen3.5:0.8b qwen3.5:4b --per-category 2 --output benchmark-results/preview --machine "Lenovo Ryzen 7 4800H GTX 1650"
+```
+
+Each model receives 14 scored cases in the preview. For all 140 unique cases, set `--per-category 20`, choose a **new output directory**, and optionally set `--repeats 2` or `--cold-start`. The latter unloads the selected model before each unscored first request; do not use while another application needs it. Run the models sequentially on constrained hardware. Use identical suite hashes and decoding settings for comparisons across machines.
+
+Open the generated `comparison.html` in your browser. `summary.json` contains aggregated results, `observations.jsonl` contains every completed observation (flushed every case), `warmups.json` contains initial requests, and `plan.json` and `cases.json` record provenance. Interrupted or failed runs can retain partial artifacts but do not produce a completed summary. Model weights are not bundled. See [integration notes](docs/model-integration.md).
+
+### Baseline-only run without Ollama
+
+```bash
+python -m lab.benchmark --models baseline --output benchmark-results/baseline
 ```
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A[Synthetic fixture] --> B[Input validation]
-    B --> C[Project-specific computational core]
-    C --> D[Structured result and provenance]
-    D --> E[Local API and research console]
-    C --> F[Unit and integration tests]
-    F --> G[Reproducibility report]
+    A[Seeded synthetic fixture generator] --> B[Versioned corpus and fingerprint]
+    B --> C[Sequential benchmark runner]
+    C --> D[Deterministic parser]
+    C --> E[Local Ollama adapter]
+    D --> F[Case-level schema and evidence checks]
+    E --> F
+    F --> G[Incremental observation log]
+    G --> H[Summary JSON and comparison HTML]
 ```
 
-- `lab/core.py`: independent implementation of the project workflow.
-- `lab/api.py`: FastAPI endpoints and local dashboard.
-- `lab/local_model.py`: local-only optional inference adapter.
-- `data/synthetic/example.json`: inspectable fabricated input.
-- `tests/`: behavior, API and adapter guard tests.
-- `docs/`: design, data provenance and limitations.
-- `benchmarks/`: actual default-run result; not a clinical or foundation-model benchmark.
-
-## Evaluation
-
-Schema validity, exact answer accuracy, source-ID match, appropriate abstention, measured time per case.
-
-The build passed **9 automated tests** and the default synthetic experiment. See [verification](benchmarks/verification.json) and [actual experiment output](benchmarks/demo_result.json). Browser visual review and live foundation-model execution remain outstanding. Reproduce the included default experiment with the command above. Model outputs, if enabled, are unverified. Timing may vary by hardware.
-
-## Optional model integration
-
-See [model integration](docs/model-integration.md). Hosted medical models are not bundled; compatibility and actual model accuracy have **not** been established by the default release. The offline baseline works without weights.
-
-## Limitations
-
-Toy fixture evaluation only; keyword/structured checks cannot establish factual accuracy, medical safety or clinical readiness. No model weights or actual MedGemma/Qwen results are included. Never use with patient information.
+See [data card](docs/data-card.md), [design](docs/architecture.md) and [limitations](docs/limitations.md). Text-only MedGemma-compatible Ollama tags may be attempted separately if installed and compatible; no MedGemma or image-model validation has been completed.
 
 ## Author and disclosure
 
-Satya Lannistark · [Portfolio](https://www.satyalannistark.de) · [GitHub](https://github.com/satya-lannistark).
+Satya Lannistark · [Portfolio](https://www.satyalannistark.de) · [GitHub](https://github.com/satya-lannistark)
 
-This is a new, AI-assisted independent portfolio implementation. The results describe only this repository's reproducible synthetic experiments, not previous or employer-owned research. See [license](LICENSE).
+This is a new, AI-assisted independent portfolio implementation. It does not represent employer-owned research or clinical results. [MIT license](LICENSE).

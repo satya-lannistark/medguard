@@ -1,7 +1,11 @@
 # Limitations
 
-Toy fixture evaluation only; keyword/structured checks cannot establish factual accuracy, medical safety or clinical readiness. No model weights or actual MedGemma/Qwen results are included. Never use with patient information.
+This is a research-only independent portfolio project. It is not a medical device, not clinically validated, and not suitable for care decisions. Do not supply patient data. Local operation is not proof of GDPR compliance.
 
-This software is an educational/research prototype. Local deployment is not proof of GDPR compliance or medical safety. The demonstration does not claim regulatory approval, clinical validation, interoperability certification, or suitability for clinical use.
+The 140 structured synthetic fixtures test extraction, evidence-ID selection, missing or conflicting records, and a small set of prompt injections; they cannot establish clinical knowledge, semantic entailment, general hallucination rates, out-of-distribution performance, medical safety or regulatory readiness. Difficulty labels are hand-assigned by category, not calibrated psychometric estimates. Identical template families and repeated observations are not statistically independent. Exact-answer and unsupported-answer checks compare only with fixture labels. The deterministic baseline is deliberately tailored to the fixture syntax; results are not a fair comparison of general language capability.
 
-Optional model results can be incorrect, inconsistent, incomplete, or unsafe. Do not copy model outputs into real records or act on their clinical content.
+Ollama model availability, runtime compatibility, digest, quantization and performance depend on the machine. The repository includes the historical five-case Qwen runs and one actual 420-observation v0.3.0 Lenovo comparison, along with a 42-observation subset preview. Automated tests mock inference; the preview and full runs are measured. MedGemma weights and validation results are not included. Text-only evaluation does not test multimodal capability.
+
+Warm-up is excluded from scoring; later requests may still reload due to runtime pressure. Verified unloading covers model residency, not filesystem cache state. Other workloads, drivers, power settings and quantization can affect timings. Do not claim causality from one run. Never copy generated responses into clinical records.
+
+The optional runtime VRAM snapshot is point-in-time model residency, not measured peak GPU memory, energy or utilization.

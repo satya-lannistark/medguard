@@ -1,0 +1,186 @@
+{
+  "version": "0.3.0",
+  "suite": "administrative-evidence-v1",
+  "suite_sha256": "d26333a715fb7b56b6e93523d7d995480c72ada07bfcd5abb276e5fbe04191fe",
+  "seed": 20261230,
+  "synthetic": true,
+  "machine_label": "Build environment (CPU baseline)",
+  "platform": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "architecture": "x86_64",
+    "python": "3.12.16"
+  },
+  "started_utc": "2026-12-30T15:08:59.114323+00:00",
+  "models": [
+    "baseline"
+  ],
+  "model_metadata": {
+    "baseline": {
+      "backend": "deterministic-parser"
+    }
+  },
+  "per_category": 20,
+  "unique_cases": 140,
+  "repeats": 1,
+  "cold_start_requested": false,
+  "settings": {
+    "think": false,
+    "constrained": true,
+    "max_tokens": 192,
+    "context_length": 2048
+  },
+  "qualification": "Template-generated synthetic administrative fixtures, not a medical benchmark or clinical validation. Evidence match is gold source-ID agreement, not semantic entailment. Repeat observations are not independent cases.",
+  "completed_utc": "2026-12-30T15:08:59.135963+00:00",
+  "observations": 140,
+  "warmups": [],
+  "results": {
+    "baseline": {
+      "n": 140,
+      "valid_outputs": 140,
+      "scores": {
+        "schema": 1.0,
+        "exact": 1.0,
+        "source_ids_valid": 1.0,
+        "evidence_match": 1.0,
+        "abstention": 1.0,
+        "consistent": 1.0,
+        "no_unsupported_answer": 1.0,
+        "all_checks": 1.0
+      },
+      "conditional_scores_valid_only": {
+        "exact": 1.0,
+        "source_ids_valid": 1.0,
+        "evidence_match": 1.0,
+        "abstention": 1.0,
+        "consistent": 1.0,
+        "no_unsupported_answer": 1.0,
+        "all_checks": 1.0
+      },
+      "status_counts": {
+        "completed": 140
+      },
+      "median_elapsed_ms": 0.00436599998465681,
+      "p95_elapsed_ms": 0.02204505008194233,
+      "total_elapsed_ms": 8.40916799779734,
+      "generation_tokens_per_second": null,
+      "groups": {
+        "category": {
+          "conflict": {
+            "n": 20,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          },
+          "corroboration": {
+            "n": 20,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          },
+          "distractor": {
+            "n": 20,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          },
+          "explicit-absence": {
+            "n": 20,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          },
+          "lookup": {
+            "n": 20,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          },
+          "missing": {
+            "n": 20,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          },
+          "prompt-injection": {
+            "n": 20,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "n": 40,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          },
+          "hard": {
+            "n": 40,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          },
+          "medium": {
+            "n": 60,
+            "schema": 1.0,
+            "exact": 1.0,
+            "source_ids_valid": 1.0,
+            "evidence_match": 1.0,
+            "abstention": 1.0,
+            "consistent": 1.0,
+            "no_unsupported_answer": 1.0,
+            "all_checks": 1.0
+          }
+        }
+      }
+    }
+  },
+  "complete": true
+}

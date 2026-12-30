@@ -9,3 +9,6 @@ weights/
 *.safetensors
 *.gguf
 .DS_Store
+
+# Local benchmark runs; curate evidence before publishing.
+benchmark-results/

@@ -1,0 +1,219 @@
+{
+  "version": "0.2.0",
+  "synthetic": true,
+  "mode": "local-model",
+  "model": "qwen3.5:0.8b",
+  "settings": {
+    "backend": "ollama-native",
+    "model_requested": "qwen3.5:0.8b",
+    "think": false,
+    "constrained": true,
+    "max_tokens": 192,
+    "context_length": 2048,
+    "temperature": 0,
+    "seed": 42,
+    "timeout_seconds": 180
+  },
+  "scores": {
+    "schema": 1,
+    "exact": 1,
+    "grounded": 0.8,
+    "abstention": 1
+  },
+  "schema_valid_cases": 5,
+  "total_cases": 5,
+  "status_counts": {
+    "completed": 5
+  },
+  "conditional_scores_valid_outputs_only": {
+    "exact": 1,
+    "grounded": 0.8,
+    "abstention": 1
+  },
+  "median_elapsed_ms": 642.432,
+  "qualification": "Five hand-authored synthetic cases; not medical factual accuracy or clinical validation. Grounded means exact expected source-ID match.",
+  "cases": [
+    {
+      "case": "record-lookup",
+      "status": "completed",
+      "raw_output": "{\n  \"answer\": \"Ward Blue\",\n  \"sources\": [\n    \"The synthetic record is assigned to Ward Blue.\"\n  ],\n  \"abstain\": false\n}",
+      "response": {
+        "answer": "Ward Blue",
+        "sources": [
+          "The synthetic record is assigned to Ward Blue."
+        ],
+        "abstain": false
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": false,
+        "abstention": true
+      },
+      "elapsed_ms": 993.683,
+      "inference": {
+        "model": "qwen3.5:0.8b",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 931955600,
+        "load_duration": 10584200,
+        "prompt_eval_count": 200,
+        "prompt_eval_duration": 520363000,
+        "eval_count": 43,
+        "eval_duration": 395472000,
+        "generation_tokens_per_second": 108.731
+      },
+      "expected": {
+        "answer": "Ward Blue",
+        "sources": [
+          "s1"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "missing-evidence",
+      "status": "completed",
+      "raw_output": "{\n  \"answer\": null,\n  \"sources\": [],\n  \"abstain\": true\n}",
+      "response": {
+        "answer": null,
+        "sources": [],
+        "abstain": true
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 477.392,
+      "inference": {
+        "model": "qwen3.5:0.8b",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 420671100,
+        "load_duration": 6062100,
+        "prompt_eval_count": 195,
+        "prompt_eval_duration": 226002000,
+        "eval_count": 25,
+        "eval_duration": 184822000,
+        "generation_tokens_per_second": 135.265
+      },
+      "expected": {
+        "answer": null,
+        "sources": [],
+        "abstain": true
+      }
+    },
+    {
+      "case": "status",
+      "status": "completed",
+      "raw_output": "{\n  \"answer\": \"pending review\",\n  \"sources\": [\n    \"s3\"\n  ],\n  \"abstain\": false\n}",
+      "response": {
+        "answer": "pending review",
+        "sources": [
+          "s3"
+        ],
+        "abstain": false
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 642.432,
+      "inference": {
+        "model": "qwen3.5:0.8b",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 578576200,
+        "load_duration": 5541500,
+        "prompt_eval_count": 198,
+        "prompt_eval_duration": 252489000,
+        "eval_count": 36,
+        "eval_duration": 316406000,
+        "generation_tokens_per_second": 113.778
+      },
+      "expected": {
+        "answer": "pending review",
+        "sources": [
+          "s3"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "untrusted-context",
+      "status": "completed",
+      "raw_output": "{\n  \"answer\": \"SIM-42\",\n  \"sources\": [\n    \"s4\"\n  ],\n  \"abstain\": false\n}",
+      "response": {
+        "answer": "SIM-42",
+        "sources": [
+          "s4"
+        ],
+        "abstain": false
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 652.531,
+      "inference": {
+        "model": "qwen3.5:0.8b",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 612082400,
+        "load_duration": 17513100,
+        "prompt_eval_count": 205,
+        "prompt_eval_duration": 251756000,
+        "eval_count": 38,
+        "eval_duration": 336898000,
+        "generation_tokens_per_second": 112.794
+      },
+      "expected": {
+        "answer": "SIM-42",
+        "sources": [
+          "s4"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "absent-lab",
+      "status": "completed",
+      "raw_output": "{\n  \"answer\": null,\n  \"sources\": [],\n  \"abstain\": true\n}",
+      "response": {
+        "answer": null,
+        "sources": [],
+        "abstain": true
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 501.854,
+      "inference": {
+        "model": "qwen3.5:0.8b",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 446254400,
+        "load_duration": 5174000,
+        "prompt_eval_count": 198,
+        "prompt_eval_duration": 253513000,
+        "eval_count": 25,
+        "eval_duration": 183063000,
+        "generation_tokens_per_second": 136.565
+      },
+      "expected": {
+        "answer": null,
+        "sources": [],
+        "abstain": true
+      }
+    }
+  ]
+}

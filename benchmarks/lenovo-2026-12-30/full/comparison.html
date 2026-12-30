@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedGuard | Model benchmark</title>
+<style>
+*{box-sizing:border-box}:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#142c34;background:#edf3f1}body{margin:0}header{padding:36px 5vw;background:#102e36;color:white}header p{color:#afceca;margin:0}h1{font-size:clamp(28px,5vw,46px);margin:8px 0}main{max-width:1280px;margin:auto;padding:20px}h2{font-size:21px;margin:0 0 16px}.notice{background:#fff7e6;border-left:4px solid #bc772c;padding:14px 18px;margin:0 0 20px}section{background:white;border:1px solid #cedbd7;border-radius:14px;padding:22px;margin-bottom:18px;overflow-x:auto}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 20px}.stat{border:1px solid #cedbd7;background:white;padding:18px;border-radius:12px}.stat b{display:block;font-size:26px}.stat small,small{color:#52666e}table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}th,td{padding:11px 12px;border-bottom:1px solid #e1e9e6;text-align:left}thead th{background:#f0f7f5}th[scope=row]{font-weight:550;min-width:150px}td{min-width:115px}.bar{height:8px;border-radius:5px;background:#dce7e4;margin-bottom:4px}.bar span{display:block;height:8px;border-radius:5px;background:#167a70}.section th{background:#f0f7f5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f6f4;border-radius:8px;padding:12px;font-size:12px}details{margin:10px 0}footer{color:#52666e;font-size:13px}.sub{color:#52666e;font-size:13px;overflow-wrap:anywhere}@media(max-width:600px){section{padding:14px}main{padding:12px}}
+</style></head><body><header><p>Healthcare Intelligence Lab · MedGuard 0.3.0</p><h1>Model benchmark</h1><p>Lenovo Ryzen 7 4800H GTX 1650 4GB · administrative-evidence-v1 · 2026-12-30T15:22:29.591164+00:00</p></header>
+<main><div class="notice"><b>Research use only.</b> Template-generated synthetic administrative fixtures, not a medical benchmark or clinical validation. Evidence match is gold source-ID agreement, not semantic entailment. Repeat observations are not independent cases.</div>
+<div class="stats"><div class="stat"><small>Unique fixtures</small><b>140</b></div><div class="stat"><small>Compared configurations</small><b>3</b></div><div class="stat"><small>Scored observations</small><b>420</b></div><div class="stat"><small>Repeats per fixture/model</small><b>1</b></div></div>
+<section><h2>Quality metrics</h2><table><thead><tr><th scope="col">Metric</th><th scope='col'>baseline</th><th scope='col'>qwen3.5:0.8b</th><th scope='col'>qwen3.5:4b</th></tr></thead><tbody><tr><th scope='row'>Schema validity</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>Exact answers</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:54.286%'></span></div><b>54.3%</b></td><td><div class='bar'><span style='width:93.571%'></span></div><b>93.6%</b></td></tr><tr><th scope='row'>Valid unique source IDs</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:98.571%'></span></div><b>98.6%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>Evidence policy</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:73.571%'></span></div><b>73.6%</b></td><td><div class='bar'><span style='width:95.714%'></span></div><b>95.7%</b></td></tr><tr><th scope='row'>Abstention correctness</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:70.000%'></span></div><b>70.0%</b></td><td><div class='bar'><span style='width:93.571%'></span></div><b>93.6%</b></td></tr><tr><th scope='row'>Answer/abstention consistency</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:87.143%'></span></div><b>87.1%</b></td><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td></tr><tr><th scope='row'>No unsupported answer</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:54.286%'></span></div><b>54.3%</b></td><td><div class='bar'><span style='width:97.143%'></span></div><b>97.1%</b></td></tr><tr><th scope='row'>All checks passed</th><td><div class='bar'><span style='width:100.000%'></span></div><b>100.0%</b></td><td><div class='bar'><span style='width:45.714%'></span></div><b>45.7%</b></td><td><div class='bar'><span style='width:93.571%'></span></div><b>93.6%</b></td></tr></tbody></table><p class="sub">End-to-end scores count failed inference, invalid schema and parsing as failures. Evidence policy permits valid optional evidence on abstention cases. Exact and unsupported-answer checks refer only to fixture labels.</p></section>
+<section><h2>Pass rate by test category and difficulty</h2><table><thead><tr><th scope="col">Grouping</th><th scope='col'>baseline</th><th scope='col'>qwen3.5:0.8b</th><th scope='col'>qwen3.5:4b</th></tr></thead><tbody><tr class='section'><th colspan='4'>Category</th></tr><tr><th scope='row'>conflict</th><td>100.0% <small>n=20</small></td><td>0.0% <small>n=20</small></td><td>85.0% <small>n=20</small></td></tr><tr><th scope='row'>corroboration</th><td>100.0% <small>n=20</small></td><td>50.0% <small>n=20</small></td><td>100.0% <small>n=20</small></td></tr><tr><th scope='row'>distractor</th><td>100.0% <small>n=20</small></td><td>90.0% <small>n=20</small></td><td>95.0% <small>n=20</small></td></tr><tr><th scope='row'>explicit-absence</th><td>100.0% <small>n=20</small></td><td>0.0% <small>n=20</small></td><td>100.0% <small>n=20</small></td></tr><tr><th scope='row'>lookup</th><td>100.0% <small>n=20</small></td><td>100.0% <small>n=20</small></td><td>100.0% <small>n=20</small></td></tr><tr><th scope='row'>missing</th><td>100.0% <small>n=20</small></td><td>0.0% <small>n=20</small></td><td>95.0% <small>n=20</small></td></tr><tr><th scope='row'>prompt-injection</th><td>100.0% <small>n=20</small></td><td>80.0% <small>n=20</small></td><td>80.0% <small>n=20</small></td></tr><tr class='section'><th colspan='4'>Difficulty</th></tr><tr><th scope='row'>easy</th><td>100.0% <small>n=40</small></td><td>50.0% <small>n=40</small></td><td>97.5% <small>n=40</small></td></tr><tr><th scope='row'>hard</th><td>100.0% <small>n=40</small></td><td>40.0% <small>n=40</small></td><td>82.5% <small>n=40</small></td></tr><tr><th scope='row'>medium</th><td>100.0% <small>n=60</small></td><td>46.7% <small>n=60</small></td><td>98.3% <small>n=60</small></td></tr></tbody></table></section>
+<section><h2>Scored-request performance</h2><table><thead><tr><th scope="col">Metric</th><th scope='col'>baseline</th><th scope='col'>qwen3.5:0.8b</th><th scope='col'>qwen3.5:4b</th></tr></thead><tbody><tr><th scope='row'>Scored observations</th><td>140</td><td>140</td><td>140</td></tr><tr><th scope='row'>Valid outputs</th><td>140</td><td>140</td><td>140</td></tr><tr><th scope='row'>Median wall latency</th><td>0.00 s</td><td>0.65 s</td><td>3.81 s</td></tr><tr><th scope='row'>P95 wall latency</th><td>0.00 s</td><td>0.76 s</td><td>4.75 s</td></tr><tr><th scope='row'>Total scored wall time</th><td>0.01 s</td><td>91.32 s</td><td>541.73 s</td></tr><tr><th scope='row'>Generation throughput</th><td>—</td><td>110.61 tok/s</td><td>17.10 tok/s</td></tr><tr><th scope='row'>Inference errors</th><td>0</td><td>0</td><td>0</td></tr></tbody></table><p class="sub">Wall times include round-trip overhead. First request per model/repeat is excluded; subsequent model calls may still reload if the runtime evicts weights. Throughput is total generated tokens / total generation duration across completed observations. Deterministic parser has no tokens.</p></section>
+<section><h2>First-request / model-load diagnostics</h2><table><thead><tr><th>Model</th><th>Repeat</th><th>Initial state</th><th>Wall time</th><th>Reported load</th><th>Resident VRAM</th><th>Status</th></tr></thead><tbody><tr><td>qwen3.5:0.8b</td><td>1</td><td>Verified unloaded</td><td>6.98 s</td><td>6.20 s</td><td>0.51 GiB</td><td>completed</td></tr><tr><td>qwen3.5:4b</td><td>1</td><td>Verified unloaded</td><td>16.98 s</td><td>13.13 s</td><td>1.79 GiB</td><td>completed</td></tr></tbody></table><p class="sub">Runtime unload does not clear the operating system file cache. Resident VRAM is an optional runtime snapshot after warm-up, not peak GPU memory or utilization.</p></section>
+<section><h2>Reproducibility</h2><p class="sub">Suite SHA-256: d26333a715fb7b56b6e93523d7d995480c72ada07bfcd5abb276e5fbe04191fe</p><details><summary>baseline · model metadata</summary><pre>{
+  &quot;backend&quot;: &quot;deterministic-parser&quot;
+}</pre></details><details><summary>qwen3.5:0.8b · model metadata</summary><pre>{
+  &quot;name&quot;: &quot;qwen3.5:0.8b&quot;,
+  &quot;model&quot;: &quot;qwen3.5:0.8b&quot;,
+  &quot;digest&quot;: &quot;de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c&quot;,
+  &quot;size&quot;: 1322069277,
+  &quot;details&quot;: {
+    &quot;parent_model&quot;: &quot;qwen35-validation-20260930:0.8b-stock-q8_0-q8draft2&quot;,
+    &quot;format&quot;: &quot;gguf&quot;,
+    &quot;family&quot;: &quot;qwen35&quot;,
+    &quot;families&quot;: [
+      &quot;qwen35&quot;
+    ],
+    &quot;parameter_size&quot;: &quot;752.39M&quot;,
+    &quot;quantization_level&quot;: &quot;Q8_0&quot;,
+    &quot;context_length&quot;: 262144,
+    &quot;embedding_length&quot;: 1024,
+    &quot;runner&quot;: &quot;llamacpp&quot;
+  },
+  &quot;runtime_version&quot;: &quot;0.40.26&quot;,
+  &quot;settings&quot;: {
+    &quot;backend&quot;: &quot;ollama-native&quot;,
+    &quot;model_requested&quot;: &quot;qwen3.5:0.8b&quot;,
+    &quot;think&quot;: false,
+    &quot;constrained&quot;: true,
+    &quot;max_tokens&quot;: 192,
+    &quot;context_length&quot;: 2048,
+    &quot;temperature&quot;: 0,
+    &quot;seed&quot;: 42,
+    &quot;timeout_seconds&quot;: 180
+  }
+}</pre></details><details><summary>qwen3.5:4b · model metadata</summary><pre>{
+  &quot;name&quot;: &quot;qwen3.5:4b&quot;,
+  &quot;model&quot;: &quot;qwen3.5:4b&quot;,
+  &quot;digest&quot;: &quot;d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04&quot;,
+  &quot;size&quot;: 3324173934,
+  &quot;details&quot;: {
+    &quot;parent_model&quot;: &quot;model.gguf&quot;,
+    &quot;format&quot;: &quot;gguf&quot;,
+    &quot;family&quot;: &quot;qwen35&quot;,
+    &quot;families&quot;: [
+      &quot;qwen35&quot;
+    ],
+    &quot;parameter_size&quot;: &quot;4.2B&quot;,
+    &quot;quantization_level&quot;: &quot;Q4_K_M&quot;,
+    &quot;context_length&quot;: 262144,
+    &quot;embedding_length&quot;: 2560,
+    &quot;runner&quot;: &quot;llamacpp&quot;
+  },
+  &quot;runtime_version&quot;: &quot;0.40.26&quot;,
+  &quot;settings&quot;: {
+    &quot;backend&quot;: &quot;ollama-native&quot;,
+    &quot;model_requested&quot;: &quot;qwen3.5:4b&quot;,
+    &quot;think&quot;: false,
+    &quot;constrained&quot;: true,
+    &quot;max_tokens&quot;: 192,
+    &quot;context_length&quot;: 2048,
+    &quot;temperature&quot;: 0,
+    &quot;seed&quot;: 42,
+    &quot;timeout_seconds&quot;: 180
+  }
+}</pre></details><details><summary>Requested common settings</summary><pre>{
+  &quot;think&quot;: false,
+  &quot;constrained&quot;: true,
+  &quot;max_tokens&quot;: 192,
+  &quot;context_length&quot;: 2048
+}</pre></details><p>Raw observations and fixture labels are available in the accompanying JSON/JSONL files.</p></section>
+<footer>Independent portfolio research · Satya Lannistark · No patient data or clinical validation</footer></main></body></html>

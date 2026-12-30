@@ -1,17 +1,9 @@
 # Architecture and design decisions — MedGuard
 
-Runs a fixed synthetic benchmark; validates response structure, source citations, abstention and unsupported claims. A deterministic retrieval baseline is always runnable; optional local OpenAI-compatible inference compares a configured model against the same cases. Measures observed elapsed time, not invented model throughput.
+The compatibility demo is isolated from the expanded benchmark. `lab/suite.py` creates a deterministic, versioned corpus with independent gold labels. Prompt serialization excludes expected outputs and category labels. A deterministic parser extracts values from the fixture grammar without consulting gold labels. The native Ollama adapter only accepts loopback HTTP, disables redirects and records final text, not reasoning traces.
 
-## System boundary
+`lab/benchmark.py` preflights installed tags, captures digest/metadata and runtime version, executes models sequentially, alternates model order between repeats, and writes append-only observations. A dedicated unscored warm-up fixture records observed first-request latency; optional unloading verifies runtime model residency before warm-up. It does not clear OS caches. A warm-up inference failure or three consecutive inference errors stop execution; observations already written remain. Output directories must be new.
 
-The prototype runs locally. `GET /api/example` returns the synthetic fixture; `POST /api/run` accepts a JSON request with `synthetic_only: true` and a `payload` object. The core is also directly callable through the Python CLI. The dashboard renders structured results and plots where an output contains a series.
+`lab/suite.py` distinguishes JSON validity, exact answer, source-ID validity, fixture evidence agreement, abstention, internal consistency and unsupported answers. Model output remains data, not executable instructions. Missing or conflicting values allow optional citations of the absence/conflict evidence. Evidence labels are not semantic entailment. `lab/report.py` constructs local, escaped, standalone HTML from the summary without a web dependency.
 
-The local model adapter is deliberately separate from deterministic calculations. A supported inference endpoint is configured by the operator, never chosen by untrusted request content. Model responses are text, not executable commands. There is no persistent patient database, external write connector, or autonomous clinical action.
-
-## Verification criteria
-
-Schema validity, exact answer accuracy, source-ID match, appropriate abstention, measured time per case.
-
-## Future engineering
-
-Extend the synthetic fixture coverage before substituting a real dataset; verify licenses, reference standards, dataset separation and model compatibility. Clinical performance, safety and deployment require validation outside this demonstration.
+The original FastAPI UI continues to run the five-case quick experiment. No external data or writes to hospital systems, model fine-tuning, or real treatment actions.

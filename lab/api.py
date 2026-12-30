@@ -6,11 +6,11 @@ from fastapi import FastAPI,HTTPException
 from fastapi.responses import HTMLResponse
 from .core import run
 BASE=Path(__file__).parent
-app=FastAPI(title=TITLE, version="0.1.0",description="Independent synthetic-data research prototype; not for clinical use.")
+app=FastAPI(title=TITLE, version="0.3.0",description="Independent synthetic-data research prototype; not for clinical use.")
 @app.get("/",response_class=HTMLResponse)
 def dashboard():return (BASE/"dashboard.html").read_text(encoding="utf-8")
 @app.get("/health")
-def health():return {"status":"ok","version":"0.1.0","research_only":True}
+def health():return {"status":"ok","version":"0.3.0","research_only":True}
 @app.get("/api/example")
 def example():return json.loads((BASE/"example.json").read_text(encoding="utf-8"))
 @app.post("/api/run")
