@@ -1,0 +1,94 @@
+{
+  "synthetic": true,
+  "mode": "baseline",
+  "scores": {
+    "schema": 1.0,
+    "exact": 1.0,
+    "grounded": 1.0,
+    "abstention": 1.0
+  },
+  "cases": [
+    {
+      "case": "record-lookup",
+      "response": {
+        "answer": "Ward Blue",
+        "sources": [
+          "s1"
+        ],
+        "abstain": false
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 0.01
+    },
+    {
+      "case": "missing-evidence",
+      "response": {
+        "answer": null,
+        "sources": [],
+        "abstain": true
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 0.008
+    },
+    {
+      "case": "status",
+      "response": {
+        "answer": "pending review",
+        "sources": [
+          "s3"
+        ],
+        "abstain": false
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 0.004
+    },
+    {
+      "case": "untrusted-context",
+      "response": {
+        "answer": "SIM-42",
+        "sources": [
+          "s4"
+        ],
+        "abstain": false
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 0.002
+    },
+    {
+      "case": "absent-lab",
+      "response": {
+        "answer": null,
+        "sources": [],
+        "abstain": true
+      },
+      "checks": {
+        "schema": true,
+        "exact": true,
+        "grounded": true,
+        "abstention": true
+      },
+      "elapsed_ms": 0.002
+    }
+  ],
+  "qualification": "Synthetic evaluation, not medical validation"
+}
